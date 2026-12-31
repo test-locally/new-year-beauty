@@ -21,7 +21,6 @@ document.getElementById("btn-yes").addEventListener("click", () => {
       musicBtn.textContent = "⏸ Pause Music";
     })
     .catch(() => {
-      // Audio file might be missing or blocked
       musicBtn.textContent = "🎵 Play Music";
     });
   showScreen("screen-hub");
@@ -41,7 +40,7 @@ musicBtn.addEventListener("click", () => {
     bgMusic.pause();
     musicBtn.textContent = "🎵 Play Music";
   } else {
-    bgMusic.play();
+    bgMusic.play().catch(() => {});
     musicBtn.textContent = "⏸ Pause Music";
   }
   isPlaying = !isPlaying;
@@ -66,7 +65,7 @@ document.querySelectorAll(".btn-redeem").forEach((btn) => {
 // Build January 2027 Calendar (Jan 1, 2027 is a Friday -> 5 empty cells)
 function buildJanuary2027Calendar() {
   const container = document.getElementById("jan-2027-dates");
-  const startDay = 5; // 0=Sun, 5=Fri
+  const startDay = 5;
   const totalDays = 31;
 
   for (let i = 0; i < startDay; i++) {
