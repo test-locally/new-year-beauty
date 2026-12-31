@@ -18,32 +18,39 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Soft floating hearts background -->
+  <!-- Animated floating hearts & sparkles -->
   <div class="floating-bg" aria-hidden="true">
-    <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
-    <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+    <span>♥</span><span>✦</span><span>♥</span><span>♥</span>
+    <span>✦</span><span>♥</span><span>♥</span><span>✦</span>
+    <span>♥</span><span>♥</span>
   </div>
+
+  <!-- Confetti Burst Container -->
+  <div id="confetti-layer" aria-hidden="true"></div>
 
   <!-- Floating Audio Toggle -->
   <button id="music-btn" class="music-btn hidden" aria-label="Toggle Music">
-    🎵 Play Music
+    <span class="music-dot"></span>
+    <span id="music-label">Play Music</span>
   </button>
   <audio id="bg-music" src="assets/song.mp3" loop preload="auto"></audio>
 
   <main class="app-container">
     <!-- SCREEN 1: Landing -->
     <section id="screen-landing" class="screen active">
-      <div class="card center-card glass">
-        <div class="pill-tag">A Little New Year Surprise</div>
-        <img
-          src="assets/bear-love.gif"
-          alt="Cute bear holding a heart"
-          class="gif-box"
-        />
+      <div class="card center-card glass glow-card">
+        <div class="pill-tag">✨ A New Year Surprise</div>
+        <div class="gif-frame">
+          <img
+            src="assets/bear-love.gif"
+            alt="Cute bear holding a heart"
+            class="gif-box"
+          />
+        </div>
         <h1 class="headline">PLS ACCEPT THE GIFT</h1>
-        <p class="subtext">I made a little something just for you, Beauty ✨</p>
+        <p class="subtext">I made a little piece of my heart just for you, Beauty</p>
         <div class="btn-row">
-          <button id="btn-yes" class="btn btn-primary">YES, Open It</button>
+          <button id="btn-yes" class="btn btn-primary pulse-btn">YES, Open It ♥</button>
           <button id="btn-no" class="btn btn-secondary">NO</button>
         </div>
       </div>
@@ -52,11 +59,13 @@
     <!-- SCREEN 2: NO Trap -->
     <section id="screen-no" class="screen">
       <div class="card center-card glass">
-        <img
-          src="assets/bear-mad.gif"
-          alt="Pouting bear"
-          class="gif-box"
-        />
+        <div class="gif-frame">
+          <img
+            src="assets/bear-mad.gif"
+            alt="Pouting bear"
+            class="gif-box"
+          />
+        </div>
         <h1 class="headline">WHY DID YOU CLICK NO!</h1>
         <p class="subtext">Nice try! You don't get to skip your New Year surprise.</p>
         <button id="btn-try-again" class="btn btn-primary">TRY AGAIN</button>
@@ -71,14 +80,25 @@
           alt="Cute bear sticker"
           class="hub-sticker"
         />
-        <div class="pill-tag">2027 Edition</div>
+        <div class="pill-tag">Happy New Year 2027</div>
         <h1 class="headline">GIFT FOR YOU!</h1>
         <p class="subtext">Tap each box below to unwrap your surprises</p>
+
+        <!-- Live Countdown Banner -->
+        <div class="countdown-card">
+          <p class="countdown-label">Counting down to our wedding day • April 21, 2027</p>
+          <div class="countdown-grid" id="wedding-countdown">
+            <div class="cd-box"><span id="cd-days">--</span><small>Days</small></div>
+            <div class="cd-box"><span id="cd-hours">--</span><small>Hours</small></div>
+            <div class="cd-box"><span id="cd-mins">--</span><small>Mins</small></div>
+            <div class="cd-box"><span id="cd-secs">--</span><small>Secs</small></div>
+          </div>
+        </div>
 
         <div class="gift-grid">
           <button class="gift-box" data-target="screen-gift1">
             <span class="gift-badge">01</span>
-            <span class="gift-emoji">🎁</span>
+            <span class="gift-emoji">💌</span>
             <span class="gift-label">New Year Letter</span>
             <span class="gift-desc">A note from my heart</span>
           </button>
@@ -107,7 +127,7 @@
 
         <div class="ny-header">
           <p class="script-title">Happy New Year</p>
-          <p class="year-tag">2027</p>
+          <p class="year-tag">2027 • FOR BEAUTY</p>
         </div>
 
         <div class="mini-calendar">
@@ -129,17 +149,18 @@
             Thank you for being my constant support, my favorite person to talk to,
             and the one who makes even the simplest moments feel special. I can't
             wait for April 21, 2027, when I finally get to call you my wife at
-            The Crystal Palace in Bhagalpur.
+            <strong>The Madhur Milan in Bhagalpur</strong>.
           </p>
           <p class="signature">Forever yours,<br /><span>Priyanshu ❤️</span></p>
         </div>
 
+        <p class="tap-hint">Tap any photo to zoom in ✨</p>
         <div class="polaroid-row">
-          <figure class="polaroid tilt-left">
+          <figure class="polaroid tilt-left" data-zoom="assets/photo1.jpg" data-caption="Forever started here">
             <img src="assets/photo1.jpg" alt="Priyanshu and Beauty" />
             <figcaption>Forever started here</figcaption>
           </figure>
-          <figure class="polaroid tilt-right">
+          <figure class="polaroid tilt-right" data-zoom="assets/photo2.jpg" data-caption="My favorite smile">
             <img src="assets/photo2.jpg" alt="Engagement memory" />
             <figcaption>My favorite smile</figcaption>
           </figure>
@@ -153,6 +174,7 @@
         <button class="btn-back" data-target="screen-hub">← Back to Gifts</button>
 
         <div class="certificate">
+          <div class="cert-seal">★</div>
           <p class="cert-kicker">Official Recognition</p>
           <h2 class="cert-title">BEST FIANCÉE AWARD</h2>
           <p class="cert-present">proudly presented to</p>
@@ -204,12 +226,13 @@
         <p class="script-title">Another year, same us</p>
         <p class="year-tag">2026 → 2027</p>
 
+        <p class="tap-hint">Tap any photo to zoom in ✨</p>
         <div class="polaroid-row recap-photos">
-          <figure class="polaroid tilt-left">
+          <figure class="polaroid tilt-left" data-zoom="assets/photo3.jpg" data-caption="November 2026">
             <img src="assets/photo3.jpg" alt="Our 2026 memory" />
             <figcaption>November 2026</figcaption>
           </figure>
-          <figure class="polaroid tilt-right">
+          <figure class="polaroid tilt-right" data-zoom="assets/photo4.jpg" data-caption="Into 2027 together">
             <img src="assets/photo4.jpg" alt="Our favorite moment" />
             <figcaption>Into 2027 together</figcaption>
           </figure>
@@ -217,7 +240,8 @@
 
         <p class="recap-text">
           2026 gave me my favorite chapter yet—getting engaged to you in November.
-          Now I’m counting down the days to April 21, 2027, and every New Year after
+          Now I’m counting down the days to April 21, 2027, at
+          <strong>The Madhur Milan in Bhagalpur</strong>, and every New Year after
           that with you by my side. Happy New Year, my love!
         </p>
         <button class="btn btn-primary" data-target="screen-hub">
@@ -226,6 +250,15 @@
       </div>
     </section>
   </main>
+
+  <!-- Photo Zoom Lightbox -->
+  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close photo">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Memory" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
