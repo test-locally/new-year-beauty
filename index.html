@@ -2,27 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>For My Fiancée Beauty ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Floating Audio Toggle (Appears after clicking YES) -->
+  <!-- Soft floating hearts background -->
+  <div class="floating-bg" aria-hidden="true">
+    <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+    <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+  </div>
+
+  <!-- Floating Audio Toggle -->
   <button id="music-btn" class="music-btn hidden" aria-label="Toggle Music">
     🎵 Play Music
   </button>
-  <audio id="bg-music" src="assets/song.mp3" loop></audio>
+  <audio id="bg-music" src="assets/song.mp3" loop preload="auto"></audio>
 
   <main class="app-container">
     <!-- SCREEN 1: Landing -->
     <section id="screen-landing" class="screen active">
-      <div class="card center-card">
+      <div class="card center-card glass">
+        <div class="pill-tag">A Little New Year Surprise</div>
         <img
           src="assets/bear-love.gif"
           alt="Cute bear holding a heart"
@@ -31,7 +43,7 @@
         <h1 class="headline">PLS ACCEPT THE GIFT</h1>
         <p class="subtext">I made a little something just for you, Beauty ✨</p>
         <div class="btn-row">
-          <button id="btn-yes" class="btn btn-primary">YES</button>
+          <button id="btn-yes" class="btn btn-primary">YES, Open It</button>
           <button id="btn-no" class="btn btn-secondary">NO</button>
         </div>
       </div>
@@ -39,7 +51,7 @@
 
     <!-- SCREEN 2: NO Trap -->
     <section id="screen-no" class="screen">
-      <div class="card center-card">
+      <div class="card center-card glass">
         <img
           src="assets/bear-mad.gif"
           alt="Pouting bear"
@@ -53,24 +65,36 @@
 
     <!-- SCREEN 3: Gift Hub -->
     <section id="screen-hub" class="screen">
-      <div class="card center-card">
+      <div class="card center-card glass hub-card">
+        <img
+          src="assets/brown_bear1.png"
+          alt="Cute bear sticker"
+          class="hub-sticker"
+        />
+        <div class="pill-tag">2027 Edition</div>
         <h1 class="headline">GIFT FOR YOU!</h1>
-        <p class="subtext">Tap each gift box to open your surprises</p>
+        <p class="subtext">Tap each box below to unwrap your surprises</p>
+
         <div class="gift-grid">
           <button class="gift-box" data-target="screen-gift1">
+            <span class="gift-badge">01</span>
             <span class="gift-emoji">🎁</span>
-            <span class="gift-label">Gift 1</span>
-            <span class="gift-desc">New Year Letter</span>
+            <span class="gift-label">New Year Letter</span>
+            <span class="gift-desc">A note from my heart</span>
           </button>
+
           <button class="gift-box" data-target="screen-gift2">
+            <span class="gift-badge">02</span>
             <span class="gift-emoji">🏆</span>
-            <span class="gift-label">Gift 2</span>
-            <span class="gift-desc">Award & Coupons</span>
+            <span class="gift-label">Award & Coupons</span>
+            <span class="gift-desc">Official honors & perks</span>
           </button>
+
           <button class="gift-box" data-target="screen-gift3">
+            <span class="gift-badge">03</span>
             <span class="gift-emoji">📸</span>
-            <span class="gift-label">Gift 3</span>
-            <span class="gift-desc">2026 Recap</span>
+            <span class="gift-label">2026 Recap</span>
+            <span class="gift-desc">Our favorite chapter</span>
           </button>
         </div>
       </div>
@@ -78,7 +102,7 @@
 
     <!-- SCREEN 4: Gift 1 (Card + Letter) -->
     <section id="screen-gift1" class="screen">
-      <div class="card letter-card">
+      <div class="card letter-card glass">
         <button class="btn-back" data-target="screen-hub">← Back to Gifts</button>
 
         <div class="ny-header">
@@ -98,7 +122,7 @@
           <h2 class="script-subtitle">Dear Beauty,</h2>
           <p>
             Entering 2027 with you as my fiancée is the best feeling I could ever
-            ask for. From the moment we got engaged in December 2026, every single
+            ask for. From the moment we got engaged in November 2026, every single
             day has felt brighter, calmer, and full of excitement for our future.
           </p>
           <p>
@@ -125,7 +149,7 @@
 
     <!-- SCREEN 5: Gift 2 (Award + Coupons) -->
     <section id="screen-gift2" class="screen">
-      <div class="card award-card">
+      <div class="card award-card glass">
         <button class="btn-back" data-target="screen-hub">← Back to Gifts</button>
 
         <div class="certificate">
@@ -175,17 +199,26 @@
 
     <!-- SCREEN 6: Gift 3 (2026 Recap) -->
     <section id="screen-gift3" class="screen">
-      <div class="card recap-card">
+      <div class="card recap-card glass">
         <button class="btn-back" data-target="screen-hub">← Back to Gifts</button>
         <p class="script-title">Another year, same us</p>
-        <figure class="polaroid featured-photo">
-          <img src="assets/photo3.jpg" alt="Our 2026 memory" />
-          <figcaption>2026 → 2027</figcaption>
-        </figure>
+        <p class="year-tag">2026 → 2027</p>
+
+        <div class="polaroid-row recap-photos">
+          <figure class="polaroid tilt-left">
+            <img src="assets/photo3.jpg" alt="Our 2026 memory" />
+            <figcaption>November 2026</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right">
+            <img src="assets/photo4.jpg" alt="Our favorite moment" />
+            <figcaption>Into 2027 together</figcaption>
+          </figure>
+        </div>
+
         <p class="recap-text">
-          2026 gave me my favorite chapter yet—getting engaged to you. Now I’m
-          counting down the days to April 21, 2027, and every New Year after that
-          with you by my side. Happy New Year, my love!
+          2026 gave me my favorite chapter yet—getting engaged to you in November.
+          Now I’m counting down the days to April 21, 2027, and every New Year after
+          that with you by my side. Happy New Year, my love!
         </p>
         <button class="btn btn-primary" data-target="screen-hub">
           Back to All Gifts
